@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resin Art Collection - Sweet Artistry</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-listing {
+            padding: 120px 0 80px;
+            background: #FFFFFF;
+        }
+        
+        .breadcrumb {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .breadcrumb a {
+            color: #FF8BA7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: #8B5A8B;
+        }
+        
+        .breadcrumb span {
+            color: #6B4423;
+            margin: 0 10px;
+        }
+        
+        .products-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 20px !important;
+            margin-top: 40px !important;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        
+        .product-card {
+            background: #FFFFFF !important;
+            border-radius: 0px !important;
+            overflow: hidden !important;
+            box-shadow: 0 3px 10px rgba(44, 24, 16, 0.08) !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+            border: none !important;
+            display: block !important;
+            align-items: unset !important;
+            gap: unset !important;
+            margin-bottom: 0 !important;
+            padding: 0 !important;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(44, 24, 16, 0.15);
+        }
+        
+        .product-image {
+            width: 100% !important;
+            height: 0 !important;
+            padding-bottom: 100% !important;
+            overflow: hidden !important;
+            position: relative !important;
+            cursor: pointer !important;
+            border-radius: 0 !important;
+            border: none !important;
+        }
+        
+        .product-image img {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            transition: transform 0.3s ease !important;
+            border-radius: 0 !important;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            display: none !important;
+        }
+        
+        .inquiry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 139, 167, 0.4);
+        }
+        
+        .back-to-categories {
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .back-to-categories .btn {
+            background: transparent;
+            color: #FF8BA7;
+            border: 2px solid #FF8BA7;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .back-to-categories .btn:hover {
+            background: #FF8BA7;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .product-listing {
+                padding: 100px 0 60px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .product-info {
+                padding: 20px;
+            }
+        }
+        
+        /* Load More Functionality */
+        .load-more-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .load-more-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #FF8BA7, #8B5A8B);
+            color: #FFFFFF;
+            font-size: 1rem;
+        }
+        
+        .load-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 139, 167, 0.4);
+        }
+        
+        .load-more-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .load-more-btn .spinner {
+            display: none;
+            animation: spin 1s linear infinite;
+        }
+        
+        .load-more-btn.loading .btn-text {
+            display: none;
+        }
+        
+        .load-more-btn.loading .spinner {
+            display: inline-block;
+        }
+        
+        /* Product Card Animations */
+        .product-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/918200024389" target="_blank" class="whatsapp-link">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html">
+                    <img src="../images/logo.png" height="80" alt="Sweet Artistry">
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#products" class="nav-link">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#gallery" class="nav-link">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Listing Section -->
+    <section class="product-listing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Resin Art Gallery</h2>
+                <p>Beautiful handcrafted resin art pieces and decorative items</p>
+            </div>
+            
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>></span>
+                <a href="../index.html#products">Products</a>
+                <span>></span>
+                <span>Resin Art Gallery</span>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+            
+            <div class="load-more-section" id="loadMoreSection">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <span class="btn-text">Load More</span>
+                    <i class="fas fa-spinner spinner"></i>
+                </button>
+            </div>
+            
+            <div class="back-to-categories">
+                <a href="../index.html#products" class="btn">← Back to All Categories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sweet Artistry</h3>
+                    <p>Creating sweet memories, one bake at a time. Your trusted home baker for all occasions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../index.html#home">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#products">Products</a></li>
+                        <li><a href="../index.html#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="cakes.html">Cakes</a></li>
+                        <li>Chocolates</li>
+                        <li>Cookies</li>
+                        <li>Cheese Cakes</li>
+                        <li>Gift Hampers</li>
+                        <li>Resin Art</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Phone: +91 98765 43210</p>
+                    <p>Email: hello@sweetartistry.com</p>
+                    <p>Location: Mumbai, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sweet Artistry. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    
+    <script>
+        // Product Management and Load More Functionality
+        const allProducts = [
+            {
+                id: 1,
+                name: 'Resin Art Collection 1',
+                description: 'Beautiful handcrafted resin art pieces with unique designs',
+                image: '../images/resin-art/ca61cc1d37ec45d901ec16f140b409fd.jpg',
+                alt: 'Resin Art Collection 1'
+            },
+            {
+                id: 2,
+                name: 'Resin Art Collection 2',
+                description: 'Elegant resin art with intricate patterns and colors',
+                image: '../images/resin-art/ef21e20d6928fa26c9c6437b2e50a6b0.jpg',
+                alt: 'Resin Art Collection 2'
+            },
+            {
+                id: 3,
+                name: 'Resin Art Collection 3',
+                description: 'Modern resin art pieces perfect for home decoration',
+                image: '../images/resin-art/IMG20250911163647.jpg',
+                alt: 'Resin Art Collection 3'
+            },
+            {
+                id: 4,
+                name: 'Resin Art Collection 4',
+                description: 'Artisanal resin art with premium finishing',
+                image: '../images/resin-art/IMG20250911164117.jpg',
+                alt: 'Resin Art Collection 4'
+            },
+            {
+                id: 5,
+                name: 'Resin Art Collection 5',
+                description: 'Custom resin art pieces made to order',
+                image: '../images/resin-art/IMG20250911170118.jpg',
+                alt: 'Resin Art Collection 5'
+            },
+            {
+                id: 6,
+                name: 'Resin Art Collection 6',
+                description: 'Decorative resin art with unique color combinations',
+                image: '../images/resin-art/IMG20250911170253.jpg',
+                alt: 'Resin Art Collection 6'
+            },
+            {
+                id: 7,
+                name: 'Resin Art Collection 7',
+                description: 'Handcrafted resin art with artistic flair',
+                image: '../images/resin-art/IMG20250911170510.jpg',
+                alt: 'Resin Art Collection 7'
+            },
+            {
+                id: 8,
+                name: 'Resin Art Collection 8',
+                description: 'Premium resin art pieces for special occasions',
+                image: '../images/resin-art/IMG20250918142427.jpg',
+                alt: 'Resin Art Collection 8'
+            },
+            {
+                id: 9,
+                name: 'Resin Art Collection 9',
+                description: 'Elegant resin art with sophisticated designs',
+                image: '../images/resin-art/IMG20250918142512.jpg',
+                alt: 'Resin Art Collection 9'
+            },
+            {
+                id: 10,
+                name: 'Resin Art Collection 10',
+                description: 'Custom resin art with personalized touches',
+                image: '../images/resin-art/IMG20250918161050.jpg',
+                alt: 'Resin Art Collection 10'
+            },
+            {
+                id: 11,
+                name: 'Resin Art Collection 11',
+                description: 'Artisanal resin art with unique textures',
+                image: '../images/resin-art/IMG20251001104308.jpg',
+                alt: 'Resin Art Collection 11'
+            },
+            {
+                id: 12,
+                name: 'Resin Art Collection 12',
+                description: 'Premium resin art with luxury finishing',
+                image: '../images/resin-art/IMG20251001104354.jpg',
+                alt: 'Resin Art Collection 12'
+            },
+            {
+                id: 13,
+                name: 'Subh Labh Resin Art 1',
+                description: 'Traditional Subh Labh resin art for auspicious occasions',
+                image: '../images/resin-art/resin subh labh -1 \'25.jpg',
+                alt: 'Subh Labh Resin Art 1'
+            },
+            {
+                id: 14,
+                name: 'Subh Labh Resin Art 2',
+                description: 'Beautiful Subh Labh resin art with traditional motifs',
+                image: '../images/resin-art/resin subh labh -2 \'25 (1).jpg',
+                alt: 'Subh Labh Resin Art 2'
+            },
+            {
+                id: 15,
+                name: 'Subh Labh Resin Art Big',
+                description: 'Large Subh Labh resin art piece for special celebrations',
+                image: '../images/resin-art/resin subh labh big \'25.jpg',
+                alt: 'Subh Labh Resin Art Big'
+            }
+        ];
+
+        let currentPage = 1;
+        const productsPerPage = 6;
+        let displayedProducts = 0;
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const loadMoreSection = document.getElementById('loadMoreSection');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Commented out load more event listener since we're loading all products
+            // loadMoreBtn.addEventListener('click', loadMoreProducts);
+        }
+
+        function loadProducts() {
+            // Load all products instead of pagination
+            displayedProducts = allProducts.length;
+            renderProducts(allProducts);
+            // Hide load more section since we're showing all products
+            loadMoreSection.style.display = 'none';
+        }
+
+        // Commented out load more functionality - now loading all products
+        /*
+        function loadMoreProducts() {
+            loadMoreBtn.classList.add('loading');
+            loadMoreBtn.disabled = true;
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                const startIndex = displayedProducts;
+                const endIndex = startIndex + productsPerPage;
+                const newProducts = allProducts.slice(startIndex, endIndex);
+                
+                displayedProducts += newProducts.length;
+                renderProducts(newProducts, true);
+                updateLoadMoreButton();
+                
+                loadMoreBtn.classList.remove('loading');
+                loadMoreBtn.disabled = false;
+            }, 800);
+        }
+        */
+
+        function renderProducts(products, append = false) {
+            if (!append) {
+                productsGrid.innerHTML = '';
+            }
+            
+            products.forEach((product, index) => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+                
+                // Add staggered animation
+                setTimeout(() => {
+                    productCard.style.opacity = '1';
+                    productCard.style.transform = 'translateY(0)';
+                }, append ? (displayedProducts - products.length + index) * 100 : index * 100);
+            });
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            
+            const message = `Hi! I'm interested in your ${product.name}. Can you tell me more about customization options?`;
+            const whatsappUrl = `https://wa.me/918200024389?text=${encodeURIComponent(message)}`;
+            
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.alt}" onerror="this.src='../images/resin-art/ca61cc1d37ec45d901ec16f140b409fd.jpg'">
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Commented out updateLoadMoreButton since we're loading all products
+        /*
+        function updateLoadMoreButton() {
+            if (displayedProducts >= allProducts.length) {
+                loadMoreSection.style.display = 'none';
+            } else {
+                loadMoreSection.style.display = 'block';
+                loadMoreBtn.querySelector('.btn-text').textContent = `Load More (${allProducts.length - displayedProducts} remaining)`;
+            }
+        }
+        */
+    </script>
+</body>
+</html>
