@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sweet Artistry - Home Baker</title>
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -123,6 +123,8 @@
                     <i class="fas fa-star marquee-star"></i>
                     <span class="marquee-line">Gifting That Speaks from the Heart.</span>
                     <i class="fas fa-star marquee-star"></i>
+                    <span class="marquee-line">PAN INDIA Delivery Available</span>
+                    <i class="fas fa-star marquee-star"></i>
                     <span class="marquee-line">Baked Fresh. Packed with Love. Gifted with Care.</span>
                     <i class="fas fa-star marquee-star"></i>
                     <span class="marquee-line">Every Bite, a Celebration.</span>
@@ -211,16 +213,16 @@
                 <div class="products-column left-column">
                     <div class="product-card">
                         <div class="product-image">
-                            <a href="products/cakes.html">
-                                <img src="images/cupcakes.png" alt="Cupcakes">
+                            <a href="products/chocolates.html">
+                                <img src="images/chocolate-1.webp" alt="Chocolates">
                             </a>
                         </div>
                         <div class="product-info">
-                            <a href="products/cakes.html" class="product-title-link">
-                                <h3>Cupcakes</h3>
+                            <a href="products/chocolates.html" class="product-title-link">
+                                <h3>Chocolates</h3>
                             </a>
-                            <p>Delightfully moist and perfectly portioned</p>
-                            <a href="products/cakes.html" class="view-products-link">View Products <i class="fas fa-arrow-right"></i></a>
+                            <p>Rich, creamy, and irresistibly delicious</p>
+                            <a href="products/chocolates.html" class="view-products-link">View Products <i class="fas fa-arrow-right"></i></a>
                         </div>
                     </div>
 
@@ -397,7 +399,7 @@
                         <img src="images/hampers/gift-hamper.jpg" alt="Classic Gift Hamper" data-lightbox="gallery">
                     </div>
                     <div class="gallery-slide">
-                        <img src="images/hampers/diwali-hamper-1.jpg" alt="Diwali Special Hamper" data-lightbox="gallery">
+                        <img src="images/hampers/diwali-hamper-2.jpg" alt="Diwali Special Hamper" data-lightbox="gallery">
                     </div>
                     <div class="gallery-slide">
                         <img src="images/hampers/hamper-1-2025.jpg" alt="Premium Hamper 2025" data-lightbox="gallery">
@@ -570,33 +572,34 @@
                     </div>
                 </div>
                 <div class="contact-form">
-                    <form id="contactForm" action="send_email.php" method="POST">
+                    <form id="contactForm">
                         <div class="form-group">
-                            <input type="text" name="name" placeholder="Your Name" required>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" placeholder="Your Email" required>
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
                         </div>
                         <div class="form-group">
-                            <input type="tel" name="phone" placeholder="Your Phone" required>
+                            <input type="tel" id="phone" name="phone" placeholder="Your Phone" required>
                         </div>
                         <div class="form-group">
-                            <select name="service" required>
+                            <select id="service" name="service" required>
                                 <option value="">Select Service</option>
-                                <option value="cakes">Custom Cakes</option>
-                                <option value="cupcakes">Cupcakes</option>
-                                <option value="cookies">Cookies</option>
-                                <option value="cheesecakes">Cheese Cakes</option>
-                                <option value="gift-hampers">Gift Hampers</option>
-                                <option value="resin-art">Resin Art</option>
-                                <option value="corporate">Corporate Orders</option>
-                                <option value="diwali">Diwali Special</option>
+                                <option value="Custom Cakes">Custom Cakes</option>
+                                <option value="Chocolates">Chocolates</option>
+                                <option value="Cookies">Cookies</option>
+                                <option value="Cheese Cakes">Cheese Cakes</option>
+                                <option value="Gift Hampers">Gift Hampers</option>
+                                <option value="Resin Art">Resin Art</option>
+                                <option value="Corporate Orders">Corporate Orders</option>
+                                <option value="Diwali Special">Diwali Special</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <textarea name="message" placeholder="Tell us about your requirements" rows="4" required></textarea>
+                            <textarea id="message" name="message" placeholder="Tell us about your requirements" rows="4" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                        <button type="button" id="whatsappBtn" class="btn btn-secondary" style="margin-left: 10px; background-color: #25D366; border-color: #25D366;">Send via WhatsApp</button>
                     </form>
                     <div id="formMessage" style="display: none; margin-top: 15px; padding: 10px; border-radius: 5px;"></div>
                 </div>

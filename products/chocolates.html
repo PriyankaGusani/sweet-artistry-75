@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cakes - Sweet Artistry</title>
+    <title>Chocolates - Sweet Artistry</title>
     <link rel="stylesheet" href="../styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -39,16 +39,43 @@
             gap: 20px !important;
             margin-top: 40px !important;
             max-width: 100%;
-            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+                padding: 0 15px !important;
+                max-width: 100% !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+                padding: 0 10px !important;
+                max-width: 100% !important;
+            }
         }
         
         .product-card {
-            background: #FFFFFF;
-            border-radius: 0px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(44, 24, 16, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
+            width: 100% !important;
+            margin-bottom: 0 !important;
+            background: #FFFFFF !important;
+            border-radius: 0px !important;
+            overflow: hidden !important;
+            box-shadow: 0 3px 10px rgba(44, 24, 16, 0.08) !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+            border: none !important;
+            display: block !important;
+            align-items: unset !important;
+            gap: unset !important;
+            margin-bottom: 0 !important;
+            padding: 0 !important;
         }
         
         .product-card:hover {
@@ -56,27 +83,186 @@
             box-shadow: 0 20px 40px rgba(44, 24, 16, 0.15);
         }
         
+        @media (max-width: 768px) {
+            .product-card {
+                margin-bottom: 15px !important;
+                padding: 15px !important;
+            }
+            
+            .product-image {
+                height: 200px !important;
+                margin-bottom: 15px !important;
+                overflow: hidden !important;
+            }
+            
+            .product-image img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                display: block !important;
+            }
+            
+            .product-info h3 {
+                font-size: 1.2rem !important;
+                margin-bottom: 10px !important;
+            }
+            
+            .product-info p {
+                font-size: 0.9rem !important;
+                margin-bottom: 15px !important;
+            }
+            
+            .btn {
+                width: 100% !important;
+                padding: 12px 20px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-card {
+                padding: 12px !important;
+            }
+            
+            .product-image {
+                height: 180px !important;
+                overflow: hidden !important;
+            }
+            
+            .product-image img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                display: block !important;
+            }
+            
+            .product-info h3 {
+                font-size: 1.1rem !important;
+            }
+            
+            .product-info p {
+                font-size: 0.85rem !important;
+            }
+        }
+        
+        
+        
         .product-image {
             width: 100% !important;
-            height: 0 !important;
-            padding-bottom: 100% !important;
+            height: 250px !important;
             overflow: hidden !important;
             position: relative !important;
+            cursor: pointer !important;
+            border-radius: 20px 20px 0 0 !important;
+            border: none !important;
         }
         
         .product-image img {
-            position: absolute !important;
+            position: relative !important;
             top: 0 !important;
             left: 0 !important;
             width: 100% !important;
             height: 100% !important;
-            object-fit: contain !important;
-            transition: transform 0.3s ease !important;
+            object-fit: cover !important;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            border-radius: 20px 20px 0 0 !important;
+            display: block !important;
         }
         
         .product-card:hover .product-image img {
             transform: scale(1.1);
         }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90vw;
+            max-height: 90vh;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #333;
+            font-size: 30px;
+            cursor: pointer;
+            background: #f0f0f0;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            background: #FF8BA7;
+            color: white;
+        }
+        
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 10001;
+        }
+        
+        .modal-prev,
+        .modal-next {
+            background: #FF8BA7;
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            pointer-events: all;
+            margin: 0 20px;
+        }
+        
+        .modal-prev:hover,
+        .modal-next:hover {
+            background: #e67a96;
+            transform: scale(1.1);
+        }
+        
         
         .product-info {
             display: none !important;
@@ -110,10 +296,19 @@
             transform: translateY(-2px);
         }
         
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+        
         @media (max-width: 768px) {
             .products-grid {
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                gap: 20px;
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+                padding: 0 15px !important;
+                max-width: 100% !important;
             }
             
             .product-listing {
@@ -123,8 +318,11 @@
         
         @media (max-width: 480px) {
             .products-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+                padding: 0 10px !important;
+                max-width: 100% !important;
             }
             
             .product-info {
@@ -200,6 +398,60 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        
+        /* Mobile Navigation */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                z-index: 1000;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 1rem 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -247,8 +499,8 @@
     <section class="product-listing">
         <div class="container">
             <div class="section-header">
-                <h2>Our Cakes Collection</h2>
-                <p>Beautiful custom cakes for every celebration and occasion</p>
+                <h2>Our Chocolates Collection</h2>
+                <p>Delicious handmade chocolates for every sweet craving and special occasion</p>
             </div>
             
             <div class="breadcrumb">
@@ -256,7 +508,7 @@
                 <span>></span>
                 <a href="../index.html#products">Products</a>
                 <span>></span>
-                <span>Cakes</span>
+                <span>Chocolates</span>
             </div>
             
             <div class="products-grid" id="productsGrid">
@@ -302,7 +554,7 @@
                     <h4>Products</h4>
                     <ul>
                         <li><a href="cakes.html">Cakes</a></li>
-                        <li>Chocolates</li>
+                        <li><a href="chocolates.html">Chocolates</a></li>
                         <li>Cookies</li>
                         <li>Cheese Cakes</li>
                         <li>Gift Hampers</li>
@@ -322,101 +574,23 @@
         </div>
     </footer>
 
-    <script src="../script.js"></script>
     
     <script>
         // Product Management and Load More Functionality
         const allProducts = [
             {
                 id: 1,
-                name: 'Wedding Cake',
-                description: 'Elegant and romantic designs perfect for your special day',
-                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400',
-                alt: 'Wedding Cake'
+                name: 'Premium Dark Chocolate',
+                description: 'Rich and intense dark chocolate with smooth texture',
+                image: '../images/chocolates/chocolate-1.webp',
+                alt: 'Premium Dark Chocolate'
             },
             {
                 id: 2,
-                name: 'Birthday Cake',
-                description: 'Personalized birthday cakes to make celebrations extra special',
-                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400',
-                alt: 'Birthday Cake'
-            },
-            {
-                id: 3,
-                name: 'Chocolate Cake',
-                description: 'Rich and decadent chocolate cakes for chocolate lovers',
-                image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400',
-                alt: 'Chocolate Cake'
-            },
-            {
-                id: 4,
-                name: 'Red Velvet Cake',
-                description: 'Classic red velvet with cream cheese frosting',
-                image: 'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?w=400',
-                alt: 'Red Velvet Cake'
-            },
-            {
-                id: 5,
-                name: 'Vanilla Cake',
-                description: 'Light and fluffy vanilla cake with buttercream frosting',
-                image: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34f?w=400',
-                alt: 'Vanilla Cake'
-            },
-            {
-                id: 6,
-                name: 'Fruit Cake',
-                description: 'Traditional fruit cake perfect for festive occasions',
-                image: 'https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=400',
-                alt: 'Fruit Cake'
-            },
-            {
-                id: 7,
-                name: 'Carrot Cake',
-                description: 'Moist carrot cake with cream cheese frosting and walnuts',
-                image: 'https://images.unsplash.com/photo-1603532648955-039b8e75d2e9?w=400',
-                alt: 'Carrot Cake'
-            },
-            {
-                id: 8,
-                name: 'Coffee Cake',
-                description: 'Delicious coffee-flavored cake with cinnamon streusel',
-                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400',
-                alt: 'Coffee Cake'
-            },
-            {
-                id: 9,
-                name: 'Lemon Cake',
-                description: 'Tangy lemon cake with zesty lemon frosting',
-                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400',
-                alt: 'Lemon Cake'
-            },
-            {
-                id: 10,
-                name: 'Strawberry Cake',
-                description: 'Fresh strawberry cake with strawberry cream filling',
-                image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400',
-                alt: 'Strawberry Cake'
-            },
-            {
-                id: 11,
-                name: 'Pineapple Cake',
-                description: 'Tropical pineapple cake with coconut frosting',
-                image: 'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?w=400',
-                alt: 'Pineapple Cake'
-            },
-            {
-                id: 12,
-                name: 'Tiramisu Cake',
-                description: 'Italian tiramisu cake with coffee and mascarpone',
-                image: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34f?w=400',
-                alt: 'Tiramisu Cake'
-            },
-            {
-                id: 13,
-                name: 'Tiramisu Cake',
-                description: 'Italian tiramisu cake with coffee and mascarpone',
-                image: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34f?w=400',
-                alt: 'Tiramisu Cake'
+                name: 'Milk Chocolate Delight',
+                description: 'Creamy milk chocolate perfect for any sweet moment',
+                image: '../images/chocolates/chocolate-2.webp',
+                alt: 'Milk Chocolate Delight'
             }
         ];
 
@@ -446,6 +620,11 @@
             renderProducts(allProducts);
             // Hide load more section since we're showing all products
             loadMoreSection.style.display = 'none';
+            
+            // Re-initialize images for modal after products are loaded
+            setTimeout(() => {
+                initializeImages();
+            }, 500);
         }
 
         // Commented out load more functionality - now loading all products
@@ -485,6 +664,9 @@
                     productCard.style.transform = 'translateY(0)';
                 }, append ? (displayedProducts - products.length + index) * 100 : index * 100);
             });
+            
+            // Initialize images after products are rendered
+            setTimeout(initializeImages, 100);
         }
 
         function createProductCard(product) {
@@ -498,10 +680,18 @@
             const whatsappUrl = `https://wa.me/918200024389?text=${encodeURIComponent(message)}`;
             
             card.innerHTML = `
-                <div class="product-image">
-                    <img src="${product.image}" alt="${product.alt}" onerror="this.src='../images/chocolates/chocolate-1.jpg'">
+                <div class="product-image" data-lightbox="gallery">
+                    <img src="${product.image}" alt="${product.alt}" onerror="this.src='../images/chocolates/chocolate-1.webp'">
                 </div>
             `;
+            
+            // Add click event to the image
+            const img = card.querySelector('.product-image img');
+            img.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openModal(img);
+            });
             
             return card;
         }
@@ -517,6 +707,183 @@
             }
         }
         */
+    </script>
+    
+    <!-- Modal HTML -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modal-img" src="" alt="">
+        </div>
+        <div class="modal-nav">
+            <button class="modal-prev" id="modal-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="modal-next" id="modal-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables for modal
+        let allImages = [];
+        let currentImageIndex = 0;
+        let modal, modalImg, modalClose, modalPrev, modalNext;
+        
+        // Initialize images array when page loads
+        function initializeImages() {
+            const productImages = document.querySelectorAll('.product-image img');
+            allImages = Array.from(productImages).map(img => ({
+                src: img.src,
+                alt: img.alt
+            }));
+            console.log('Images initialized:', allImages.length);
+        }
+        
+        // Modal functions
+        function openModal(img) {
+            if (!modal || !modalImg) return;
+            console.log('Opening modal with image:', img.src);
+            currentImageIndex = Array.from(document.querySelectorAll('.product-image img')).indexOf(img);
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+            modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        
+        function closeModal() {
+            if (!modal) return;
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showPrevImage() {
+            if (allImages.length > 0 && modalImg) {
+                currentImageIndex = (currentImageIndex - 1 + allImages.length) % allImages.length;
+                modalImg.src = allImages[currentImageIndex].src;
+                modalImg.alt = allImages[currentImageIndex].alt;
+            }
+        }
+        
+        function showNextImage() {
+            if (allImages.length > 0 && modalImg) {
+                currentImageIndex = (currentImageIndex + 1) % allImages.length;
+                modalImg.src = allImages[currentImageIndex].src;
+                modalImg.alt = allImages[currentImageIndex].alt;
+            }
+        }
+        
+        // Initialize modal when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            modal = document.getElementById('modal');
+            modalImg = document.getElementById('modal-img');
+            modalClose = document.querySelector('.modal-close');
+            modalPrev = document.getElementById('modal-prev');
+            modalNext = document.getElementById('modal-next');
+            
+            console.log('Modal elements found:', {
+                modal: !!modal,
+                modalImg: !!modalImg,
+                modalClose: !!modalClose,
+                modalPrev: !!modalPrev,
+                modalNext: !!modalNext
+            });
+            
+            // Check if elements exist
+            if (!modal || !modalImg || !modalClose || !modalPrev || !modalNext) {
+                console.error('Modal elements not found');
+                return;
+            }
+            
+            // Close modal event listeners
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Navigation event listeners
+            modalPrev.addEventListener('click', showPrevImage);
+            modalNext.addEventListener('click', showNextImage);
+            
+            // Close with Escape key and navigate with arrow keys
+            document.addEventListener('keydown', function(e) {
+                if (modal && modal.style.display === 'block') {
+                    switch(e.key) {
+                        case 'Escape':
+                            closeModal();
+                            break;
+                        case 'ArrowLeft':
+                            showPrevImage();
+                            break;
+                        case 'ArrowRight':
+                            showNextImage();
+                            break;
+                    }
+                }
+            });
+            
+            // Initialize images after a short delay
+            setTimeout(initializeImages, 500);
+        });
+        
+        // Global click event listener for images (backup)
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.product-image img')) {
+                e.preventDefault();
+                e.stopPropagation();
+                const img = e.target;
+                console.log('Global click detected:', img.src);
+                openModal(img);
+            }
+        });
+        
+        // Initialize masonry on load and resize
+        window.addEventListener('load', initMasonry);
+        window.addEventListener('resize', initMasonry);
+        
+        function initMasonry() {
+            // Simple grid layout - no complex positioning needed
+            const cards = document.querySelectorAll('.product-card');
+            if (cards.length > 0) {
+                cards.forEach((card, index) => {
+                    if (card) {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            if (card) {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }
+                        }, index * 100);
+                    }
+                });
+            }
+        }
+        
+        // Re-initialize masonry after products are loaded
+        setTimeout(initMasonry, 1000);
+        
+        // Mobile navigation functionality
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
     </script>
 </body>
 </html>

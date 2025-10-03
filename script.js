@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initLightbox();
     initScrollToTop();
     initScrollAnimations();
-    initFormHandling();
     initContactForm();
     initSmoothScrolling();
     initParallaxEffects();
@@ -53,12 +52,15 @@ function initGallerySlider() {
     const nextBtn = document.getElementById('nextBtn');
     const slides = document.querySelectorAll('.gallery-slide');
     
+    if (!slider || slides.length === 0) return;
+    
     let currentSlide = 0;
     const totalSlides = slides.length;
     let autoSlideInterval;
     
     function updateSlider() {
-        const translateX = -currentSlide * (100 / 5); // 5 slides visible
+        const slideWidth = 100 / 5; // 5 slides visible, each takes 20% width
+        const translateX = -currentSlide * slideWidth;
         slider.style.transform = `translateX(${translateX}%)`;
     }
     
@@ -73,7 +75,7 @@ function initGallerySlider() {
     }
     
     function startAutoSlide() {
-        autoSlideInterval = setInterval(nextSlide, 4000); // Auto slide every 4 seconds
+        autoSlideInterval = setInterval(nextSlide, 3000); // Auto slide every 3 seconds
     }
     
     function stopAutoSlide() {
@@ -104,6 +106,9 @@ function initGallerySlider() {
         sliderContainer.addEventListener('mouseleave', startAutoSlide);
     }
     
+    // Initialize slider position
+    updateSlider();
+    
     // Start auto-sliding
     startAutoSlide();
 }
@@ -130,25 +135,33 @@ function initLightbox() {
     });
     
     function openLightbox(src, alt) {
-        lightboxImage.src = src;
-        lightboxImage.alt = alt;
-        lightboxModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        if (lightboxImage && lightboxModal) {
+            lightboxImage.src = src;
+            lightboxImage.alt = alt;
+            lightboxModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
     }
     
     function closeLightbox() {
-        lightboxModal.classList.remove('active');
-        document.body.style.overflow = 'auto';
+        if (lightboxModal) {
+            lightboxModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
     }
     
     function showNextImage() {
-        currentImageIndex = (currentImageIndex + 1) % imageSources.length;
-        lightboxImage.src = imageSources[currentImageIndex];
+        if (lightboxImage && imageSources.length > 0) {
+            currentImageIndex = (currentImageIndex + 1) % imageSources.length;
+            lightboxImage.src = imageSources[currentImageIndex];
+        }
     }
     
     function showPrevImage() {
-        currentImageIndex = (currentImageIndex - 1 + imageSources.length) % imageSources.length;
-        lightboxImage.src = imageSources[currentImageIndex];
+        if (lightboxImage && imageSources.length > 0) {
+            currentImageIndex = (currentImageIndex - 1 + imageSources.length) % imageSources.length;
+            lightboxImage.src = imageSources[currentImageIndex];
+        }
     }
     
     // Event listeners
@@ -175,7 +188,7 @@ function initLightbox() {
     
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
-        if (lightboxModal.classList.contains('active')) {
+        if (lightboxModal && lightboxModal.classList.contains('active')) {
             switch(e.key) {
                 case 'Escape':
                     closeLightbox();
@@ -259,38 +272,7 @@ function initScrollAnimations() {
     });
 }
 
-// Form Handling
-function initFormHandling() {
-    const contactForm = document.querySelector('.contact-form form');
-    
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(this);
-            const name = this.querySelector('input[type="text"]').value;
-            const email = this.querySelector('input[type="email"]').value;
-            const phone = this.querySelector('input[type="tel"]').value;
-            const service = this.querySelector('select').value;
-            const message = this.querySelector('textarea').value;
-            
-            // Basic validation
-            if (!name || !email || !phone || !service || !message) {
-                showNotification('Please fill in all fields', 'error');
-                return;
-            }
-            
-            // Simulate form submission
-            showNotification('Thank you! We\'ll get back to you soon.', 'success');
-            
-            // Reset form
-            this.reset();
-            
-            // In a real application, you would send this data to your server
-        });
-    }
-}
+// Form Handling - Removed (replaced with email client integration)
 
 // Smooth Scrolling
 function initSmoothScrolling() {
@@ -1049,14 +1031,16 @@ function initHeroSlider() {
     let touchStartX = 0;
     let touchEndX = 0;
     
-    heroSlider.addEventListener('touchstart', function(e) {
-        touchStartX = e.changedTouches[0].screenX;
-    });
-    
-    heroSlider.addEventListener('touchend', function(e) {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSliderSwipe();
-    });
+    if (heroSlider) {
+        heroSlider.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        heroSlider.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSliderSwipe();
+        });
+    }
     
     function handleSliderSwipe() {
         const swipeThreshold = 50;
@@ -1142,52 +1126,132 @@ function initCounterAnimation() {
 function initContactForm() {
     const contactForm = document.getElementById('contactForm');
     const formMessage = document.getElementById('formMessage');
+    const whatsappBtn = document.getElementById('whatsappBtn');
     
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            const formData = new FormData(contactForm);
-            
-            // Show loading state
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-            
-            fetch('send_email.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    formMessage.textContent = 'Thank you! Your message has been sent successfully.';
-                    formMessage.style.backgroundColor = '#d4edda';
-                    formMessage.style.color = '#155724';
-                    formMessage.style.border = '1px solid #c3e6cb';
-                    formMessage.style.display = 'block';
-                    contactForm.reset();
-                } else {
-                    formMessage.textContent = 'Sorry, there was an error sending your message. Please try again.';
-                    formMessage.style.backgroundColor = '#f8d7da';
-                    formMessage.style.color = '#721c24';
-                    formMessage.style.border = '1px solid #f5c6cb';
-                    formMessage.style.display = 'block';
-                }
-            })
-            .catch(error => {
-                formMessage.textContent = 'Sorry, there was an error sending your message. Please try again.';
-                formMessage.style.backgroundColor = '#f8d7da';
-                formMessage.style.color = '#721c24';
-                formMessage.style.border = '1px solid #f5c6cb';
-                formMessage.style.display = 'block';
-            })
-            .finally(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            });
+            handleFormSubmission('email');
         });
+    }
+    
+    if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            handleFormSubmission('whatsapp');
+        });
+    }
+}
+
+function handleFormSubmission(method) {
+    // Get form data
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value;
+    
+    // Basic validation
+    if (!name || !email || !phone || !service || !message) {
+        showFormMessage('Please fill in all fields', 'error');
+        return;
+    }
+    
+    if (method === 'email') {
+        // Create email content
+        const subject = `Inquiry for ${service} - ${name}`;
+        const emailBody = `Hello Sweet Artistry Team,
+
+I am interested in your ${service} services.
+
+My Details:
+- Name: ${name}
+- Email: ${email}
+- Phone: ${phone}
+- Service: ${service}
+
+Message:
+${message}
+
+Please contact me to discuss further details.
+
+Best regards,
+${name}`;
+
+        // Create mailto link
+        const mailtoLink = `mailto:sweet.artistry75@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+        
+        // Open email client
+        try {
+            window.location.href = mailtoLink;
+            showFormMessage('Your email client is opening with the pre-filled message. Please send the email from there.', 'success');
+            
+            // Reset form after a short delay
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+            }, 2000);
+        } catch (error) {
+            showFormMessage('Unable to open email client. Please contact us directly at sweet.artistry75@gmail.com', 'error');
+        }
+    } else if (method === 'whatsapp') {
+        // Create WhatsApp message
+        const whatsappMessage = `Hello Sweet Artistry Team! 
+
+I am interested in your *${service}* services.
+
+*My Details:*
+• Name: ${name}
+• Email: ${email}
+• Phone: ${phone}
+• Service: ${service}
+
+*Message:*
+${message}
+
+Please contact me to discuss further details.
+
+Best regards,
+${name}`;
+
+        // Create WhatsApp link
+        const whatsappLink = `https://wa.me/918200024389?text=${encodeURIComponent(whatsappMessage)}`;
+        
+        // Open WhatsApp
+        try {
+            window.open(whatsappLink, '_blank');
+            showFormMessage('WhatsApp is opening with your pre-filled message. Please send the message from there.', 'success');
+            
+            // Reset form after a short delay
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+            }, 2000);
+        } catch (error) {
+            showFormMessage('Unable to open WhatsApp. Please contact us directly at +91 82000 24389', 'error');
+        }
+    }
+}
+
+// Helper function to show form messages
+function showFormMessage(message, type) {
+    const formMessage = document.getElementById('formMessage');
+    if (formMessage) {
+        formMessage.textContent = message;
+        formMessage.style.display = 'block';
+        
+        if (type === 'success') {
+            formMessage.style.backgroundColor = '#d4edda';
+            formMessage.style.color = '#155724';
+            formMessage.style.border = '1px solid #c3e6cb';
+        } else {
+            formMessage.style.backgroundColor = '#f8d7da';
+            formMessage.style.color = '#721c24';
+            formMessage.style.border = '1px solid #f5c6cb';
+        }
+        
+        // Hide message after 5 seconds
+        setTimeout(() => {
+            formMessage.style.display = 'none';
+        }, 5000);
     }
 }
 
